@@ -25,7 +25,7 @@ a { color: inherit; text-underline-offset: 3px; }
 @media (max-width: 640px) { .wrap { padding: 0 16px; } body { font-size: 16px; } }
 .mono { font-family: var(--mono); }
 .muted { color: var(--muted); }
-.chrome { background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.chrome { background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .16em; margin-bottom: -.16em; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* Top bar */
