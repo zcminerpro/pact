@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/pact.css">
+<title>PACT: a deal for you</title>
+<meta name="description" content="Someone made you a deal on Robinhood Chain. Nothing moves until you say yes.">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/logo.svg" alt="" width="30" height="30">PACT</a>
+  <nav aria-label="Main"><a href="/#board">Live deals</a><a href="/new">Make a deal</a><a href="/#how">How it works</a></nav>
+  <div class="right"><a class="btn ghost small" data-x href="#">Follow on X</a><button class="btn small" id="walletBtn" type="button">Connect wallet</button></div>
+</div></header>
+<div class="wrap dealpage">
+  <div id="cardBox"><div class="pact"><div class="in" style="min-height:300px;display:grid;place-items:center" class="muted">Loading the deal...</div></div></div>
+  <div>
+    <p class="status chrome" id="status">Loading...</p>
+    <dl class="terms" id="terms"></dl>
+    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="accept" type="button" hidden>Accept the deal</button><button class="btn danger" id="cancel" type="button" hidden>Cancel my deal</button><button class="btn ghost small" id="copy" type="button">Copy link</button></div>
+    <div class="err" id="err" aria-live="polite"></div>
+    <p class="muted" id="hint" style="font-size:14px"></p>
+  </div>
+</div>
+<footer><div class="wrap"><span>PACT. Deals settle on Robinhood Chain through Seaport 1.6.</span><nav><a href="/">Live deals</a><a href="/new">Make a deal</a></nav></div></footer>
+<script type="module" src="/deal.js"></script>
+</body>
+</html>

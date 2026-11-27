@@ -1,0 +1,32 @@
+globalThis.__PACT_MEMORY__ = true;
+import assert from "node:assert/strict";
+import * as P from "../site/pact-core.js";
+const enc = s => "0x" + "20".padStart(64, "0") + s.length.toString(16).padStart(64, "0") + Buffer.from(s).toString("hex").padEnd(64, "0");
+let status = [0n, 0n, 0n, 0n], counter = 0n;
+globalThis.__PACT_RPC__ = async (m, p) => {
+  if (m !== "eth_call") throw new Error(m);
+  const d = p[0].data.slice(0, 10);
+  if (d === "0x95d89b41") return enc("FROG"); if (d === "0x06fdde03") return enc("Frog Coin"); if (d === "0x313ce567") return "0x" + "12".padStart(64, "0");
+  if (d === P.selector("getOrderStatus(bytes32)")) return "0x" + status.map(x => x.toString(16).padStart(64, "0")).join("");
+  if (d === P.selector("getCounter(address)")) return "0x" + counter.toString(16).padStart(64, "0");
+  throw new Error("unexpected " + d);
+};
+const { default: api } = await import("../netlify/functions/api.mjs");
+const call = async (p, body) => { const r = await api(new Request("http://x/api/" + p, body ? { method: "POST", body: JSON.stringify(body) } : {})); return { s: r.status, j: await r.json() }; };
+const key = 987654321n, maker = P.privToAddress(key), TOKEN = "0x4b957f2adce17c1ef4bd78dff13d6f453cd1971a", FEE = "0x000000000000000000000000000000000000fee5";
+const o = P.buildOrder({ maker, giveToken: TOKEN, giveAmount: P.toUnits("5M"), getToken: null, getAmount: P.toUnits("0.4"), feeBps: 50, feeTo: FEE, endTime: Math.floor(Date.now() / 1000) + 3600, counter: 0 });
+const sig = P.signDigest(key, P.orderDigest(o));
+let r = await call("deals", { order: o, sig: P.signDigest(123n, P.orderDigest(o)) }); assert.equal(r.s, 400, "foreign signature");
+r = await call("deals", { order: { ...o, endTime: "1" }, sig }); assert.equal(r.s, 400);
+r = await call("deals", { order: o, sig, note: "<b>quick</b>" }); assert.equal(r.s, 200); const id = r.j.id; assert.equal(id, P.orderHash(o));
+r = await call("deals/" + id); assert.equal(r.j.deal.give.sym, "FROG"); assert.equal(r.j.deal.get.amount, P.toUnits("0.4").toString()); assert.equal(r.j.deal.note, "bquick/b");
+const lst = await call("deals?status=open"); console.log(JSON.stringify(lst).slice(0,300)); assert.equal(lst.j.deals.length, 1);
+r = await call(`deals/${id}/check`, {}); assert.equal(r.j.deal.status, "open");
+status = [1n, 0n, 1n, 1n]; r = await call(`deals/${id}/check`, {}); assert.equal(r.j.deal.status, "filled");
+const f = (await call("feed")).j; assert.equal(f.totals.filled, 1); assert.equal(f.totals.volumeWei, P.toUnits("0.4").toString());
+// counter bump cancels
+status = [0n, 0n, 0n, 0n];
+const o2 = P.buildOrder({ maker, giveToken: TOKEN, giveAmount: 1000n, getToken: null, getAmount: 5n, endTime: Math.floor(Date.now() / 1000) + 3600, counter: 0 });
+const id2 = (await call("deals", { order: o2, sig: P.signDigest(key, P.orderDigest(o2)) })).j.id; counter = 1n;
+assert.equal((await call(`deals/${id2}/check`, {})).j.deal.status, "cancelled");
+console.log("pact api ok", f.events.map(e => e.kind));

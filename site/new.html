@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/pact.css">
+<title>PACT: make a deal</title>
+<meta name="description" content="Write a deal in plain words, sign it, share the link.">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/logo.svg" alt="" width="30" height="30">PACT</a>
+  <nav aria-label="Main"><a href="/#board">Live deals</a><a href="/new" aria-current="page">Make a deal</a><a href="/#how">How it works</a></nav>
+  <div class="right"><a class="btn ghost small" data-x href="#">Follow on X</a><button class="btn small" id="walletBtn" type="button">Connect wallet</button></div>
+</div></header>
+<div class="wrap make">
+  <div>
+    <h1 class="chrome">Make a deal</h1>
+    <p class="muted" style="margin:0 0 22px">Write it like you would say it. Or fill the fields below.</p>
+    <div class="words"><label for="words" class="sr">Your deal in words</label><input id="words" placeholder="sell 5M FROG for 0.4 ETH" autocomplete="off" spellcheck="false"></div>
+    <div class="err" id="wordsErr"></div>
+    <label>You give</label>
+    <div class="legrow"><input id="giveAmt" placeholder="Amount, e.g. 5M" inputmode="decimal"><input id="giveTok" placeholder="Coin: FROG or 0x..." spellcheck="false"></div>
+    <div class="tokres" id="giveRes"></div>
+    <label>You get</label>
+    <div class="legrow"><input id="getAmt" placeholder="Amount, e.g. 0.4" inputmode="decimal"><input id="getTok" value="ETH" placeholder="ETH or coin" spellcheck="false"></div>
+    <div class="tokres" id="getRes"></div>
+    <div class="legrow" style="grid-template-columns:1fr 1fr">
+      <div><label for="exp">Deal lasts</label><select id="exp"><option value="1">1 hour</option><option value="24" selected>24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select></div>
+      <div><label for="note">Note (optional)</label><input id="note" maxlength="140" placeholder="OTC for the community"></div>
+    </div>
+    <div class="stepper" id="stepper">
+      <div class="st" data-s="connect"><i>1</i>Connect your wallet</div>
+      <div class="st" data-s="approve"><i>2</i>Let Seaport move this coin when the deal is taken</div>
+      <div class="st" data-s="sign"><i>3</i>Sign the deal (free, no transaction)</div>
+    </div>
+    <div style="margin-top:22px" class="cta"><button class="btn" id="go" type="button">Make the deal</button></div>
+    <div class="err" id="goErr"></div>
+    <div class="share" id="share" hidden>
+      <b>Your deal is live.</b>
+      <div class="link mono" id="shareLink"></div>
+      <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn small" id="copyLink" type="button">Copy link</button><a class="btn small ghost" id="postX" target="_blank" rel="noopener">Post on X</a><a class="btn small ghost" id="openDeal">Open the deal</a></div>
+    </div>
+    <div id="mineBox" hidden style="margin-top:40px"><h2 style="font:400 24px/1 var(--display);margin:0 0 16px">Your deals</h2><div class="board" id="mine"></div></div>
+  </div>
+  <div class="sticky"><div id="preview"></div><p class="muted" id="feeLine" style="font-size:14px;margin-top:18px"></p></div>
+</div>
+<footer><div class="wrap"><span>PACT. Deals settle on Robinhood Chain through Seaport 1.6.</span><nav><a href="/">Live deals</a><a data-x href="#">X</a></nav></div></footer>
+<script type="module" src="/new.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/pact.css">
+<title>PACT: shake on it, on chain</title>
+<meta name="description" content="Trade any Robinhood Chain coin directly with anyone. Make a deal in plain words, share the link. Nothing moves until they say yes.">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/logo.svg" alt="" width="30" height="30">PACT</a>
+  <nav aria-label="Main"><a href="/#board" aria-current="page">Live deals</a><a href="/new">Make a deal</a><a href="/#how">How it works</a></nav>
+  <div class="right"><a class="btn ghost small" data-x href="#">Follow on X</a><button class="btn small" id="walletBtn" type="button">Connect wallet</button></div>
+</div></header>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 class="chrome">Shake on it.</h1>
+    <p class="lede">Trade any Robinhood Chain coin directly with anyone. Write the deal in plain words, share the link, and let them sign. Nothing moves until they say yes, and then it all moves at once.</p>
+    <div class="cta"><a class="btn" href="/new">Make a deal</a><a class="btn ghost" href="#board">See live deals</a></div>
+    <div class="proof"><span class="chip">Settles through Seaport</span><span class="chip">No middleman holds funds</span><span class="chip">Robinhood Chain</span></div>
+  </div>
+  <div id="heroCard"></div>
+</div></section>
+
+<div class="ticker" aria-label="Recent deals"><div class="row" id="ticker"><span><b>Write a deal</b> in plain words</span><span><b>Share the link</b> anywhere</span><span><b>They sign</b>, it settles in one transaction</span><span><b>No slippage</b> on big bags</span><span><b>Write a deal</b> in plain words</span><span><b>Share the link</b> anywhere</span><span><b>They sign</b>, it settles in one transaction</span><span><b>No slippage</b> on big bags</span></div></div>
+
+<section class="band" id="board"><div class="wrap">
+  <div class="boardbar">
+    <div><h2 class="chrome">Live deals</h2><p class="intro" style="margin:0">Open offers on Robinhood Chain coins. Anyone can take one.</p></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="board" id="boardList"><div class="empty">Loading deals...</div></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2 class="chrome">How a pact works</h2>
+  <p class="intro">Three steps, one transaction at the end.</p>
+  <ol class="steps">
+    <li><b>Write it</b><p>"Sell 5M FROG for 0.4 ETH." PACT turns it into a deal and your wallet signs it. Signing costs nothing.</p></li>
+    <li><b>Share it</b><p>Post the link on X, drop it in a chat or send it to one person. The deal lives until it expires or you cancel it.</p></li>
+    <li><b>They take it</b><p>The other side presses Accept. Coins and ETH swap in one transaction, or nothing moves at all.</p></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 class="chrome">Why it is safe</h2>
+  <ul class="facts">
+    <li><b>Seaport does the swap.</b><span>The audited exchange contract behind OpenSea, already live on Robinhood Chain. PACT never writes its own contract for your money.</span></li>
+    <li><b>All or nothing.</b><span>Both sides move in the same transaction. If either side is short, the whole thing fails and nothing moves.</span></li>
+    <li><b>Your signature is the deal.</b><span>Change one number and the signature breaks. Nobody can rewrite your terms.</span></li>
+    <li><b>Cancel any time.</b><span>Until someone takes it, one transaction cancels your deal on chain.</span></li>
+    <li><b>Check the coin.</b><span>Anyone can launch a coin with any name. Always match the contract address before you accept.</span></li>
+    <li><b>Not audited itself.</b><span>Seaport is audited. The PACT website is new. Start with small deals.</span></li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap"><span>PACT. Deals settle on Robinhood Chain through Seaport 1.6.</span><nav><a href="/new">Make a deal</a><a data-x href="#">X</a></nav></div></footer>
+<script type="module" src="/home.js"></script>
+</body>
+</html>
