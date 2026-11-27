@@ -1,7 +1,7 @@
 // Site settings.
 export const CONFIG = {
   SITE: "PACT",
-  TOKEN_CA: "",            // $PACT contract address once launched
+  TOKEN_CA: "0xddef01b98e844e518478c945b5d4ac5890e2f184",
   X_URL: "https://x.com/pactonrh",
   FEE_BPS: 0,              // fee taken from what the deal maker receives, in basis points (50 = 0.5%)
   FEE_TO: "",              // wallet that receives the fee
