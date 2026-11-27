@@ -114,6 +114,15 @@ export function why(e) {
 }
 export function wireChrome() {
   document.querySelectorAll("[data-x]").forEach(a => { if (CONFIG.X_URL) { a.href = CONFIG.X_URL; a.target = "_blank"; a.rel = "noopener"; } else a.remove(); });
+  document.querySelectorAll("[data-ca]").forEach(renderCA);
+}
+// Contract address slot: reserved before launch, address with copy and buy after.
+export function renderCA(box) {
+  const ca = CONFIG.TOKEN_CA; box.classList.toggle("live", !!ca);
+  if (!ca) { box.replaceChildren(el("span", { class: "lab" }, "CA"), el("span", { class: "val" }, "$PACT contract address appears here at launch")); return; }
+  box.replaceChildren(el("span", { class: "lab" }, "CA"), el("span", { class: "val", title: ca }, ca),
+    el("button", { class: "cbtn", type: "button", onclick: () => navigator.clipboard.writeText(ca).then(() => toast("Contract address copied"), () => toast(ca, 8000)) }, "Copy"),
+    el("a", { class: "cbtn buy", href: CONFIG.PONS + ca, target: "_blank", rel: "noopener" }, "Buy on Pons"));
 }
 export async function wireWallet(onChange) {
   const b = document.getElementById("walletBtn"); if (!b) return;

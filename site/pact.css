@@ -175,3 +175,19 @@ footer nav { display: flex; gap: 18px; }
   .pact .swapline { margin-left: 66px; }
   .pact .swapline::after { left: -32px; }
 }
+
+/* ---------- Contract address slot ---------- */
+.cabox { display: flex; align-items: stretch; flex-wrap: wrap; border-radius: 18px; overflow: hidden; background: var(--deep); box-shadow: inset 0 0 0 1px var(--line2); max-width: 600px; margin-top: 26px; }
+.cabox .lab { display: grid; place-items: center; padding: 12px 18px; font: 400 18px/1 var(--display); background: var(--holo); color: #120e1c; }
+.cabox .val { flex: 1 1 240px; padding: 14px 16px; font: 400 14px/1.4 var(--mono); word-break: break-all; display: flex; align-items: center; }
+.cabox:not(.live) { box-shadow: inset 0 0 0 1px var(--line2); background: transparent; border: 1px dashed var(--line2); }
+.cabox:not(.live) .val { font-family: var(--body); color: var(--muted); font-size: 15px; }
+.cabox .cbtn { all: unset; cursor: pointer; display: grid; place-items: center; padding: 12px 18px; font: 700 15px/1 var(--body); border-left: 1px solid var(--line2); }
+.cabox .cbtn:hover { background: var(--deep2); }
+.cabox .cbtn.buy { background: var(--holo); color: #120e1c; }
+.cabox .cbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.band.token .wrap { display: flex; gap: 40px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.band.token h2 { font-size: clamp(64px, 10vw, 140px); margin-bottom: 10px; }
+.band.token .cabox { flex: 1 1 420px; margin-top: 0; }
+@media (max-width: 640px) { .cabox .cbtn { flex: 1 1 auto; border-left: 0; border-top: 1px solid var(--line2); } .cabox .cbtn + .cbtn { border-left: 1px solid var(--line2); } }
+@media (min-width: 641px) { .cabox { flex-wrap: nowrap; } .cabox .val { flex: 1 1 auto; min-width: 0; } .cabox .cbtn { white-space: nowrap; } }
